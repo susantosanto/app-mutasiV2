@@ -1,0 +1,848 @@
+<!DOCTYPE HTML>
+<HTML>
+
+<HEAD>
+    <BASE TARGET="_TOP">
+    <META NAME="VIEWPORT" CONTENT="WIDTH=DEVICE-WIDTH, INITIAL-SCALE=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+            background-color: #0d1b2a;
+            background-image: radial-gradient(at 80% 0%, hsla(211, 68%, 25%, 1) 0px, transparent 50%),
+                /* Gradasi Hijau Tua */
+                radial-gradient(at 0% 50%, hsla(160, 50%, 20%, 1) 0px, transparent 50%),
+                /* Gradasi Merah Anggur */
+                radial-gradient(at 80% 100%, hsla(340, 40%, 25%, 1) 0px, transparent 50%),
+                /* Gradasi Ungu Tua */
+                radial-gradient(at 0% 0%, hsla(260, 40%, 20%, 1) 0px, transparent 50%);
+            padding: 20px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .card {
+            max-width: 950px;
+            width: 100%;
+            margin: 40px auto;
+            background: rgba(23, 49, 75, 0.25);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: transparent;
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h2 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-title-group h2 {
+            color: #ffffff !important;
+        }
+
+        .logo {
+            margin-right: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+        }
+
+        .header h3 {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+            color: #e0e0e0;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .header-title-group h3 {
+            color: #e0e0e0 !important;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            background: linear-gradient(135deg, rgba(65, 127, 186, 0.2), rgba(23, 49, 75, 0.3));
+            border-radius: 20px;
+            padding: 25px 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-inner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(82, 157, 224, 0.2) 0%, rgba(82, 157, 224, 0) 40%);
+            animation: aurora 8s linear infinite;
+        }
+
+        @keyframes aurora {
+            0% {
+                transform: translate(10%, 10%) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(-10%, 10%) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(-10%, -10%) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(10%, -10%) rotate(270deg);
+            }
+
+            100% {
+                transform: translate(10%, 10%) rotate(360deg);
+            }
+        }
+
+        .header-icon {
+            margin-right: 20px;
+            fill: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .header-title-group {
+            text-align: left;
+        }
+
+        .form {
+            padding: 40px 45px 30px;
+            background-color: transparent;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e5e7eb;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .label-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .label-group label {
+            display: inline-block;
+            margin-bottom: 0;
+        }
+
+        .label-icon {
+            width: 16px;
+            height: 16px;
+            fill: #d1d5db;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: rgba(82, 157, 224, 0.7);
+            box-shadow: 0 0 0 3px rgba(82, 157, 224, 0.15);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #a0aec0;
+            font-weight: 400;
+        }
+
+        select {
+            cursor: pointer;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg fill="none" height="18" viewBox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M7 10L12 15L17 10" stroke="%23d1d5db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+            padding-right: 45px;
+            border-radius: 14px;
+            font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        select option {
+            color: #1f2937;
+            background-color: #f0f2f5;
+            font-weight: 500;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+            font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px 18px;
+            margin-top: 25px;
+            background: linear-gradient(135deg, #3d95f0, #2c6ed5);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 8px 25px rgba(65, 88, 208, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(82, 157, 224, 0.5);
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer {
+            padding: 12px 25px;
+            text-align: center;
+            color: #d1d5db;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .footer strong {
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+                align-items: flex-start;
+            }
+
+            .card {
+                margin: 20px auto;
+                border-radius: 25px;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .header-inner {
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .logo img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .header-icon {
+                display: none;
+                /* Hide the big icon on mobile to save space */
+            }
+
+            .header h2 {
+                font-size: 18px;
+                letter-spacing: -0.5px;
+            }
+
+            .header h3 {
+                font-size: 12px;
+                margin-bottom: 0;
+            }
+
+            .header-title-group {
+                text-align: left;
+            }
+
+            .form {
+                padding: 25px 15px;
+            }
+
+            input,
+            textarea {
+                padding: 14px 16px;
+            }
+
+            select {
+                padding: 14px 45px 14px 16px;
+            }
+
+            button {
+                padding: 14px 24px;
+                font-size: 15px;
+            }
+
+            .footer {
+                padding: 15px;
+                font-size: 14px;
+                margin-top: 5px;
+                margin-bottom: 8px;
+            }
+        }
+
+        /* Custom Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 30, 47, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal {
+            background: #2a2a3e;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-icon.success {
+            background: rgba(40, 167, 69, 0.15);
+            color: #34d399;
+        }
+
+        .modal-icon.error {
+            background: rgba(220, 53, 69, 0.15);
+            color: #f87171;
+        }
+
+        .modal-icon.warning {
+            background: rgba(255, 193, 7, 0.15);
+            color: #fbbf24;
+        }
+
+        .modal-overlay.show .modal {
+            transform: scale(1);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .modal-message {
+            font-size: 16px;
+            color: #d1d5db;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .modal-actions {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .modal-button {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e5e7eb;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .modal-button:active {}
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Loading state for modal */
+        .modal.loading .modal-icon {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .modal.loading .modal-icon::before {
+            content: '⏳';
+        }
+
+        .modal.success .modal-icon::before {
+            content: '✅';
+        }
+
+        .modal.error .modal-icon::before {
+            content: '❌';
+        }
+
+        .modal.warning .modal-icon::before {
+            content: '⚠️';
+        }
+    </style>
+</HEAD>
+
+<BODY>
+    <DIV CLASS="CARD">
+        <DIV CLASS="HEADER">
+            <DIV CLASS="header-inner"><SVG CLASS="header-icon" VIEWBOX="0 0 24 24" WIDTH="48" HEIGHT="48"
+                    FILL="currentColor">
+                    <PATH
+                        D="M12 2C12 2 3 7 3 12V20C3 21.1 3.9 22 5 22H19C20.1 22 21 21.1 21 20V12C21 7 12 2 12 2M12 8C13.1 8 14 8.9 14 10C14 11.1 13.1 12 12 12C10.9 12 10 11.1 10 10C10 8.9 10.9 8 12 8M17 16H7V18H17V16Z" />
+                </SVG>
+                <DIV CLASS="header-title-group">
+                    <H3>SD NEGERI PASIRHALANG</H3>
+                    <H2>APLIKASI PENGAJUAN MUTASI</H2>
+                </DIV>
+            </DIV>
+        </DIV>
+        <div class="form">
+            <form id="FORMMUTASI">
+                <div class="form-group">
+                    <div class="label-group"><svg class="label-icon" viewBox="0 0 24 24">
+                            <path d="M12,3L2,12H5V20H19V12H22L12,3M13,18H11V16H13V18M13,15H11V10H13V15Z" />
+                        </svg><LABEL FOR="KELAS">Pilih Kelas</LABEL></div><select id="KELAS" required>
+                        <option>PILIH KELAS</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <div class="label-group"><svg class="label-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+                        </svg><LABEL FOR="NAMASISWA">Pilih Nama Siswa</LABEL></div><select id="NAMASISWA" required>
+                        <option>PILIH NAMA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <div class="label-group"><svg class="label-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M20,4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6A2,2 0 0,0 20,4M11,16H5V14H11V16M11,12H5V10H11V12M19,16H13V14H19V16M19,12H13V10H19V12Z" />
+                        </svg><LABEL FOR="NISN">NISN</LABEL></div><input type="text" id="NISN" readonly
+                        placeholder="NISN (OTOMATIS)">
+                </div>
+                <div class="form-group">
+                    <div class="label-group"><svg class="label-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M12,12C13.1,12 14,11.1 14,10C14,8.9 13.1,8 12,8C10.9,8 10,8.9 10,10C10,11.1 10.9,12 12,12M12,2C13.1,2 14,2.9 14,4C14,5.1 13.1,6 12,6C10.9,6 10,5.1 10,4C10,2.9 10.9,2 12,2M19,8V18C19,19.1 18.1,20 17,20H7C5.9,20 5,19.1 5,18V8H7V18H17V8H19Z" />
+                        </svg><LABEL FOR="JK">Jenis Kelamin</LABEL></div><select id="JK" required>
+                        <option value="">PILIH JENIS KELAMIN</option>
+                        <option value="L">LAKI-LAKI</option>
+                        <option value="P">PEREMPUAN</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <div class="label-group"><svg class="label-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+                        </svg><LABEL FOR="NAMAORANGTUA">Nama Orang Tua / Wali</LABEL></div><input type="text"
+                        id="NAMAORANGTUA" required placeholder="NAMA ORANG TUA / WALI">
+                </div>
+                <div class="form-group">
+                    <div class="label-group"><svg class="label-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5M12,2A7,7 0 0,1 19,9C19,14.25 12,22 12,22C12,22 5,14.25 5,9A7,7 0 0,1 12,2Z" />
+                        </svg><LABEL FOR="ALAMATSISWA">Alamat Siswa</LABEL></div><textarea id="ALAMATSISWA" required
+                        placeholder="ALAMAT SISWA"></textarea>
+                </div>
+                <div class="form-group">
+                    <div class="label-group"><svg class="label-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M20,2H4C2.9,2 2,2.9 2,4V22L6,18H20C21.1,18 22,17.1 22,16V4C22,2.9 21.1,2 20,2M13,14H11V12H13V14M13,10H11V6H13V10Z" />
+                        </svg><LABEL FOR="ALASAN">Alasan Mutasi</LABEL></div><textarea id="ALASAN" required
+                        placeholder="ALASAN MUTASI"></textarea>
+                </div>
+                <div class="form-group">
+                    <div class="label-group"><svg class="label-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5M12,2A7,7 0 0,1 19,9C19,14.25 12,22 12,22C12,22 5,14.25 5,9A7,7 0 0,1 12,2Z" />
+                        </svg><LABEL FOR="SEKOLAHTUJUAN">Sekolah Tujuan</LABEL></div><input type="text"
+                        id="SEKOLAHTUJUAN" required placeholder="SEKOLAH TUJUAN">
+                </div>
+                <div class="form-group">
+                    <div class="label-group"><svg class="label-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M18.2,9.45L15.45,12.2L12.7,9.45L14.12,8.03L18.2,9.45M14.12,15.97L12.7,14.55L15.45,11.8L18.2,14.55L14.12,15.97M9.45,18.2L12.2,15.45L9.45,12.7L8.03,14.12L9.45,18.2M15.97,14.12L14.55,12.7L11.8,15.45L14.55,18.2L15.97,14.12M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                        </svg><LABEL FOR="ALAMATTUJUAN">Alamat Sekolah Tujuan</LABEL></div><textarea id="ALAMATTUJUAN"
+                        placeholder="ALAMAT SEKOLAH TUJUAN"></textarea>
+                </div><button type="submit">AJUKAN MUTASI & CETAK SK MUTASI</button>
+            </form>
+        </div>
+        <div class="footer">
+            <p><strong>Susanto - Developer </strong> • Aplikasi Mutasi Siswa • Copyright © 2025</p>
+        </div>
+    </DIV>
+
+    <script>let semuaSiswa = [];
+
+        google.script.run.withSuccessHandler(db => {
+            semuaSiswa = db;
+            const kelasUnik = [...new Set(db.map(s => s.kelas))].sort();
+            const sel = document.getElementById('KELAS');
+
+            kelasUnik.forEach(k => {
+                const opt = new Option(k, k);
+                sel.add(opt);
+            });
+        }).getDatabaseSiswa();
+
+        document.getElementById('KELAS').onchange = function () {
+            const kelas = this.value;
+            const filtered = semuaSiswa.filter(s => s.kelas === kelas);
+            const namaSel = document.getElementById('NAMASISWA');
+            namaSel.innerHTML = '<option>PILIH NAMA</option>';
+            filtered.forEach(s => namaSel.add(new Option(s.nama, s.nisn)));
+        }
+
+            ;
+
+        document.getElementById('NAMASISWA').onchange = function () {
+            const siswa = semuaSiswa.find(s => s.nisn == this.value);
+
+            if (siswa) {
+                document.getElementById('NISN').value = siswa.nisn;
+
+                // Check if student already has mutasi submission
+                google.script.run
+                    .withSuccessHandler(function (result) {
+                        const submitBtn = document.querySelector('button[type="submit"]');
+                        const nisnField = document.getElementById('NISN');
+
+                        if (result.hasMutasi) {
+                            // Student has existing mutasi submissions
+                            const count = result.count;
+                            const latestSubmission = result.submissions[result.submissions.length - 1];
+
+                            let message = `<strong>Siswa ${siswa.nama} (NISN: ${siswa.nisn}) sudah mengajukan mutasi sebelumnya!</strong><br><br>`;
+                            message += `📊 <strong>Jumlah pengajuan:</strong> ${count} kali<br>`;
+                            if (latestSubmission.submissionDate) {
+                                const date = new Date(latestSubmission.submissionDate);
+                                message += `📅 <strong>Pengajuan terakhir:</strong> ${date.toLocaleDateString('id-ID')}<br>`;
+                            }
+                            message += `<br>Apakah Anda yakin ingin mengajukan lagi?`;
+
+                            // Show warning modal and let user proceed (since we allow duplicates)
+                            showWarningModal(message);
+
+                            // Allow submission but show visual warning
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'AJUKAN MUTASI';
+                            submitBtn.style.background = '';
+                            nisnField.style.backgroundColor = '#fff3cd';
+                            nisnField.style.borderColor = '#ffc107';
+                        } else {
+                            // Student has no previous submissions
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'AJUKAN MUTASI';
+                            submitBtn.style.background = '';
+                            nisnField.style.backgroundColor = '';
+                            nisnField.style.borderColor = '';
+                        }
+                    })
+                    .withFailureHandler(function (error) {
+                        console.error('Error checking mutasi status:', error);
+                        // If check fails, allow submission but log error
+                        const submitBtn = document.querySelector('button[type="submit"]');
+                        const nisnField = document.getElementById('NISN');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'AJUKAN MUTASI';
+                        submitBtn.style.background = '';
+                        nisnField.style.backgroundColor = '';
+                        nisnField.style.borderColor = '';
+                    })
+                    .checkStudentMutasiStatus(siswa.nisn);
+            }
+        }
+
+            ;
+
+        document.getElementById('FORMMUTASI').onsubmit = function (e) {
+            e.preventDefault();
+
+            // Basic validation
+            const requiredFields = ['KELAS', 'NAMASISWA', 'JK', 'NAMAORANGTUA', 'ALAMATSISWA', 'ALASAN', 'SEKOLAHTUJUAN', 'ALAMATTUJUAN'];
+            let isValid = true;
+            let missingFields = [];
+
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    isValid = false;
+                    missingFields.push(fieldId);
+                    field.style.borderColor = 'red';
+                } else {
+                    field.style.borderColor = '#e8e6e1';
+                }
+            });
+
+            if (!isValid) {
+                const fieldList = missingFields.join(', ');
+                showErrorModal('Mohon lengkapi field yang diperlukan:<br><strong>' + fieldList + '</strong>');
+                return;
+            }
+
+            const data = {
+                nisn: document.getElementById('NISN').value,
+                nama: document.getElementById('NAMASISWA').selectedOptions[0].text,
+                kelas: document.getElementById('KELAS').value,
+                jk: document.getElementById('JK').value,
+                wali: document.getElementById('NAMAORANGTUA').value,
+                alamat: document.getElementById('ALAMATSISWA').value,
+                alasan: document.getElementById('ALASAN').value,
+                sekolahTujuan: document.getElementById('SEKOLAHTUJUAN').value,
+                alamatTujuan: document.getElementById('ALAMATTUJUAN').value
+            };
+
+            // Map jk to full jenis kelamin for backend compatibility
+            data.jenisKelamin = data.jk === 'L' ? 'LAKI-LAKI' : 'PEREMPUAN';
+
+            console.log('Submitting data:', data);
+
+            // Disable submit button to prevent double submission
+            const submitBtn = document.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'MEMPROSES...';
+
+            google.script.run
+                .withSuccessHandler(function (result) {
+                    console.log('Success response:', result);
+
+                    // Show success modal
+                    showSuccessModal(result.message || 'Pengajuan berhasil! Data telah disimpan ke spreadsheet.');
+
+                    // Reset form
+                    document.getElementById('FORMMUTASI').reset();
+                    document.getElementById('NISN').value = '';
+                    document.getElementById('NAMASISWA').innerHTML = '<option>PILIH NAMA</option>';
+                    // Reset visual states
+                    const nisnField = document.getElementById('NISN');
+                    nisnField.style.backgroundColor = '';
+                    nisnField.style.borderColor = '';
+
+                    // Re-enable submit button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'AJUKAN MUTASI';
+                    submitBtn.style.background = '';
+                })
+                .withFailureHandler(function (error) {
+                    console.error('Error response:', error);
+                    showErrorModal('Terjadi kesalahan saat memproses pengajuan:<br><strong>' + (error.message || 'Unknown error') + '</strong>');
+
+                    // Re-enable submit button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'AJUKAN MUTASI';
+                })
+                .prosesPengajuan(data);
+        }
+
+            ;
+
+        // Custom Modal Functions
+        function showModal(type, title, message, onClose) {
+            const overlay = document.getElementById('modalOverlay');
+            const modal = document.getElementById('customModal');
+            const icon = document.getElementById('modalIcon');
+            const titleElement = document.getElementById('modalTitle');
+            const messageElement = document.getElementById('modalMessage');
+            const button = document.getElementById('modalButton');
+
+            // Set modal content
+            modal.className = `modal ${type}`;
+            icon.className = `modal-icon ${type}`;
+            titleElement.textContent = title;
+            messageElement.innerHTML = message;
+
+            // Show modal
+            overlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+
+            // Handle close
+            const closeModal = () => {
+                overlay.classList.remove('show');
+                document.body.style.overflow = 'auto';
+                if (onClose) onClose();
+            };
+
+            button.onclick = closeModal;
+            overlay.onclick = (e) => {
+                if (e.target === overlay) closeModal();
+            };
+
+            // Auto close for success messages after 3 seconds
+            if (type === 'success') {
+                setTimeout(closeModal, 3000);
+            }
+        }
+
+        function showSuccessModal(message, onClose) {
+            showModal('success', 'Berhasil!', message, onClose);
+        }
+
+        function showErrorModal(message, onClose) {
+            showModal('error', 'Terjadi Kesalahan', message, onClose);
+        }
+
+        function showWarningModal(message, onClose) {
+            showModal('warning', 'Peringatan', message, onClose);
+        }
+
+        function showLoadingModal(message) {
+            showModal('loading', 'Memproses...', message);
+        }
+    </script>
+
+    <!-- Custom Modal HTML -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div id="customModal" class="modal">
+            <div class="modal-header">
+                <div id="modalIcon" class="modal-icon"></div>
+                <div id="modalTitle" class="modal-title">Title</div>
+                <div id="modalMessage" class="modal-message">Message</div>
+            </div>
+            <div class="modal-actions">
+                <button id="modalButton" class="modal-button">Tutup</button>
+            </div>
+        </div>
+    </div>
+</BODY>
+
+</HTML>
