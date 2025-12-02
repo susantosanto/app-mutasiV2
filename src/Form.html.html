@@ -623,6 +623,9 @@
                 const opt = new Option(k, k);
                 sel.add(opt);
             });
+        }).withFailureHandler(error => {
+            console.error('Error loading database:', error);
+            showErrorModal('Gagal memuat data siswa:<br><strong>' + (error.message || 'Unknown error') + '</strong><br><br>Silakan hubungi administrator.');
         }).getDatabaseSiswa();
 
         document.getElementById('KELAS').onchange = function () {
